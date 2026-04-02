@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>很累的吐槽</title>
+  <style>
+    /* 整体背景：柔和、疲惫感 */
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #f0f3f5, #e0e6ed);
+      min-height: 100vh;
+      font-family: "Microsoft YaHei", sans-serif;
+      color: #444;
+    }
+
+    /* 吐槽卡片样式 */
+    .tired-box {
+      max-width: 600px;
+      margin: 80px auto;
+      padding: 40px 50px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      line-height: 1.8;
+      font-size: 17px;
+      text-align: left;
+      color: #555;
+    }
+
+    /* 标题样式 */
+    .tired-title {
+      font-size: 22px;
+      font-weight: bold;
+      color: #666;
+      margin-bottom: 20px;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    /* 文案居中、柔和 */
+    .tired-content {
+      white-space: pre-line;
+      text-align: center;
+      color: #666;
+    }
+    #back{
+      background-color: #e53935;
+      /* 生气红 */
+      color: white;
+      border: none;
+      padding: 14px 30px;
+      font-size: 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(229, 57, 53, 0.3);
+      transition: 0.2s;
+    }
+  </style>
+</head>
+
+<body>
+<div class="tired-box">
+  <div class="tired-title">真的好累</div>
+  <div class="tired-content">
+    浑身像被抽了骨头，
+    脑子转不动，眼睛睁不开，
+    躺着也累，坐着也困，
+    事堆一堆，觉缺一堆，
+    情绪憋心里，疲惫挂脸上。
+
+    不敢歇，不敢垮，
+    硬撑着往前走，
+    连叹气都觉得费力气
+    <br>
+    <br><br>
+    <h2>这是后端开发者的吐槽</h2>
+
+    <h1 id = "back" onclick="back()">回到网站就点我吧</h1>
+  </div>
+</div>
+<script>
+  function back(){
+    window.location.href = "./index.html";
+  }
+</script>
+</body>
+</html>tml>

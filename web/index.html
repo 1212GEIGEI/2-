@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>校园时间互助</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>.hidden-page { display: none; }</style>
+</head>
+<body class="bg-gray-100">
+
+<div class="max-w-md mx-auto bg-white min-h-screen shadow-lg relative">
+    <div class="bg-blue-600 text-white text-center py-4 text-lg font-bold shadow-md">校园时间互助</div>
+
+    <div id="page-home" class="p-6">
+        <h2 class="text-xl font-bold text-gray-800 mb-6 text-center">请先确认您的学校</h2>
+        <div class="mb-8">
+            <input type="text" id="school-name" placeholder="例如：黑龙江大学"
+                   class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-lg text-center shadow-sm">
+        </div>
+        <div class="space-y-4">
+            <button onclick="goToForm('找人代课')" class="w-full bg-blue-500 text-white font-bold py-4 rounded-xl shadow-md active:bg-blue-600 transition text-lg">
+                🙋‍♂️ 我要找代课 (发需求)
+            </button>
+            <button onclick="goToForm('我要接单')" class="w-full bg-green-500 text-white font-bold py-4 rounded-xl shadow-md active:bg-green-600 transition text-lg">
+                🏃‍♂️ 我要接代课 (赚零花)
+            </button>
+            <button onclick="goToProfile()" class="w-full bg-gray-200 text-gray-700 font-bold py-4 rounded-xl shadow-md active:bg-gray-300 transition text-lg border border-gray-300 mt-4">
+                👤 我的主页 (查看订单)
+            </button>
+        </div>
+    </div>
+
+    <div id="page-form" class="p-6 hidden-page">
+        <button onclick="goBack()" class="text-blue-500 mb-4 font-bold flex items-center">← 返回首页</button>
+        <h2 id="form-title" class="text-2xl font-bold text-gray-800 mb-6 border-b pb-2">填写信息</h2>
+
+        <div class="space-y-4">
+            <div class="flex space-x-4">
+                <div class="w-1/2">
+                    <label class="block text-gray-700 mb-1 text-sm">我是 <span class="text-red-500">*</span></label>
+                    <select id="my-gender" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+                        <option value="男">男生</option>
+                        <option value="女">女生</option>
+                    </select>
+                </div>
+                <div class="w-1/2">
+                    <label class="block text-gray-700 mb-1 text-sm">要求对方 <span class="text-red-500">*</span></label>
+                    <select id="required-gender" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+                        <option value="不限">男女不限</option>
+                        <option value="男">只限男生</option>
+                        <option value="女">只限女生</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-gray-700 mb-1 text-sm">课程/要求</label>
+                <input type="text" id="task-subject" placeholder="例如：周三高数，坐着就行" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+
+            <div class="flex space-x-4">
+                <div class="w-1/2">
+                    <label class="block text-gray-700 mb-1 text-sm">日期 <span class="text-red-500">*</span></label>
+                    <input type="date" id="task-date" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="w-1/2">
+                    <label class="block text-gray-700 mb-1 text-sm">开课时间 <span class="text-red-500">*</span></label>
+                    <input type="time" id="start-time" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-gray-700 mb-1 text-sm">选择节次</label>
+                <select id="class-period" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+                    <option value="">-- 辅助说明(可选) --</option>
+                    <option value="1-2">第1-2节</option>
+                    <option value="3-4">第3-4节</option>
+                    <option value="5-6">第5-6节</option>
+                    <option value="7-8">第7-8节</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-gray-700 mb-1 text-sm">预估报酬 (元)</label>
+                <input type="text" id="task-reward" placeholder="例如：30" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div>
+                <label class="block text-gray-700 mb-1 text-sm">微信号/手机号 <span class="text-red-500">*</span></label>
+                <input type="text" id="task-contact" placeholder="仅匹配成功后对方可见" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+        </div>
+
+        <button id="submit-btn" onclick="submitData()" class="w-full bg-gray-800 text-white font-bold py-3 mt-8 rounded-xl shadow-md active:bg-gray-900 transition">
+            开始匹配
+        </button>
+    </div>
+
+    <div id="page-profile" class="p-6 hidden-page">
+        <button onclick="goBack()" class="text-blue-500 mb-4 font-bold flex items-center">← 返回首页</button>
+        <h2 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2">我的订单</h2>
+
+        <div class="mb-4">
+            <label class="block text-gray-700 mb-1 text-sm">您的查询凭证 (微信号/手机号)</label>
+            <div class="flex space-x-2">
+                <input type="text" id="search-contact" placeholder="输入发布时留的联系方式" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+<!--                <button onclick="fetchMyOrders()" class="bg-blue-500 text-white px-4 rounded-lg font-bold shadow-md active:bg-blue-600">查询</button>-->
+                <button onclick="fetchMyOrders()" >查询</button>
+            </div>
+        </div>
+
+        <div id="order-list" class="space-y-4 mt-6 pb-10">
+            <p class="text-center text-gray-400 mt-10">输入联系方式查询您的订单~</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // ======================== 【核心修复】接口地址：和你的Servlet完全对应 ========================
+    const BASE_URL = "http://localhost:8080/zzhJAVA";
+    const API_SUBMIT = BASE_URL + "/submit";
+    const API_QUERY = BASE_URL + "/query";
+
+    const pageHome = document.getElementById('page-home');
+    const pageForm = document.getElementById('page-form');
+    const pageProfile = document.getElementById('page-profile');
+    let currentAction = '';
+
+    function goToForm(actionType) {
+        const schoolInput = document.getElementById('school-name');
+        if (!schoolInput || schoolInput.value.trim() === '') {
+            alert('请先填写学校名称！');
+            return;
+        }
+        currentAction = actionType;
+        pageHome.classList.add('hidden-page');
+        pageProfile.classList.add('hidden-page');
+        pageForm.classList.remove('hidden-page');
+        document.getElementById('form-title').innerText = actionType;
+        const savedContact = localStorage.getItem('my_campus_contact');
+        if(savedContact) document.getElementById('task-contact').value = savedContact;
+    }
+
+    function goToProfile() {
+        alert("此功能在完善中，请先发布订单....");
+        return;
+        pageHome.classList.add('hidden-page');
+        pageForm.classList.add('hidden-page');
+        pageProfile.classList.remove('hidden-page');
+        const savedContact = localStorage.getItem('my_campus_contact');
+        if(savedContact) {
+            document.getElementById('search-contact').value = savedContact;
+            fetchMyOrders();
+        }
+    }
+
+    function goBack() {
+        pageForm.classList.add('hidden-page');
+        pageProfile.classList.add('hidden-page');
+        pageHome.classList.remove('hidden-page');
+    }
+
+    // ======================== 【核心修复】提交数据：只发1个请求，对应你的submit接口 ========================
+    async function submitData() {
+        const date = document.getElementById('task-date').value;
+        const startTime = document.getElementById('start-time').value;
+        const contact = document.getElementById('task-contact').value;
+        const myGender = document.getElementById('my-gender').value;
+        const requiredGender = document.getElementById('required-gender').value;
+        const school = document.getElementById('school-name').value.trim();
+        const subject = document.getElementById('task-subject').value;
+        const reward = document.getElementById('task-reward').value;
+        const period = document.getElementById('class-period').value;
+        const btn = document.getElementById('submit-btn');
+
+        // 必填项校验
+        if(!date || !startTime || !contact || !school){
+            alert('带有 * 号的是必填项哦！');
+            return;
+        }
+
+        btn.innerText = "提交中...";
+        btn.disabled = true;
+        localStorage.setItem('my_campus_contact', contact);
+
+        const myRole = (currentAction === '找人代课') ? 'seeker' : 'provider';
+
+        try {
+            // 【核心修复】用FormData拼接参数，对应你的Servlet
+            let formData = new URLSearchParams();
+            formData.append("task_type", myRole);
+            formData.append("school", school);
+            formData.append("task_date", date);
+            formData.append("start_time", startTime);
+            formData.append("class_period", period);
+            formData.append("my_gender", myGender);
+            formData.append("required_gender", requiredGender);
+            formData.append("subject", subject);
+            formData.append("reward", reward);
+            formData.append("contact", contact);
+
+            // 【核心修复】请求地址完全对应你的Servlet：http://localhost:8080/zzhJAVA/submit
+            const res = await fetch(API_SUBMIT, {
+                method: "POST",
+                body: formData,
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                }
+            });
+
+            // 【核心修复】先判断响应是否正常，再解析JSON
+            if (!res.ok) {
+                throw new Error(`服务器错误：${res.status}`);
+            }
+
+            const result = await res.json();
+            alert(result.msg);
+
+            if (result.code === 200) {
+                goBack();
+            }
+
+        } catch (e) {
+            console.error("提交错误详情：", e);
+            alert("提交失败：" + e.message);
+        } finally {
+            btn.innerText = "开始匹配";
+            btn.disabled = false;
+        }
+    }
+
+    // ======================== 查询我的订单（后续补全接口用）=========================
+    async function fetchMyOrders() {
+
+        alert("子功能完善中！！！");
+        return;
+        // const contact = document.getElementById('search-contact').value.trim();
+        // const list = document.getElementById('order-list');
+        if (!contact) {
+            alert("请输入联系方式！");
+            return;
+        }
+
+        list.innerHTML = `<p class="text-center">加载中...</p>`;
+
+        try {
+            let res = await fetch(API_QUERY + "?contact=" + encodeURIComponent(contact));
+            if (!res.ok) {
+                throw new Error(`查询失败：${res.status}`);
+            }
+            let json = await res.json();
+
+            if (!json.data || json.data.length === 0) {
+                list.innerHTML = `<p class="text-center text-gray-400">暂无订单</p>`;
+                return;
+            }
+
+            let html = "";
+            json.data.forEach(item => {
+                let status = item.status === "waiting"
+                    ? `<span class="bg-yellow-100 text-yellow-700 px-2 rounded text-xs">等待匹配</span>`
+                    : `<span class="bg-green-100 text-green-700 px-2 rounded text-xs">已匹配</span>`;
+
+                html += `
+                    <div class="border p-3 rounded-xl shadow">
+                        <div class="flex justify-between">
+                            <span>${item.task_type === "seeker" ? "找代课" : "接代课"}</span>
+                            ${status}
+                        </div>
+                        <div class="text-sm mt-1">${item.subject || "无备注"}</div>
+                        <div class="text-sm text-gray-500">${item.task_date}</div>
+                    </div>`;
+            });
+
+            list.innerHTML = html;
+        } catch (e) {
+            console.error("查询错误：", e);
+            list.innerHTML = `<p class="text-red-500 text-center">查询失败：${e.message}</p>`;
+        }
+    }
+</script>
+</body>
+</html>
